@@ -32,10 +32,11 @@ module RedmineSudo
           if @available_columns.blank?
             @available_columns = super
 
-            # remove admin column, which we want to overwrite it
-            @available_columns.reject! { |column| column.name == :admin }
-
             admin_field = User.admin_column_field
+            # remove the admin column, which we want to overwrite, also under the name of
+            # the admin field: a plugin that builds the columns itself may offer it already
+            @available_columns.reject! { |column| [:admin, admin_field.to_sym].include? column.name }
+
             @available_columns << QueryColumn.new(admin_field.to_sym,
                                                   sortable: "#{User.table_name}.#{admin_field}",
                                                   default_order: 'desc',
