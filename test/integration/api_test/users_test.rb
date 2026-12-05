@@ -13,6 +13,7 @@ module ApiTest
       assert_equal 'application/xml', response.media_type
       assert_select 'users' do
         assert_select 'user', User.active.count
+        assert_select 'user>sudoer', User.active.count
       end
     end
 
