@@ -3,6 +3,8 @@
 raise 'Please activate sudo_mode in your configuration.yml, which is required for this plugin' unless Redmine::Configuration['sudo_mode']
 
 loader = RedminePluginKit::Loader.new plugin_id: 'redmine_sudo'
+# Fields for the API answers of additionals
+loader.extends %w[api_extensions]
 
 Redmine::Plugin.register :redmine_sudo do
   name 'Redmine sudo'
@@ -15,7 +17,7 @@ Redmine::Plugin.register :redmine_sudo do
   requires_redmine version_or_higher: '7.0'
 
   begin
-    requires_redmine_plugin :additionals, version_or_higher: '4.2.0'
+    requires_redmine_plugin :additionals, version_or_higher: '4.8.0'
   rescue Redmine::PluginNotFound
     raise 'Please install additionals plugin (https://github.com/alphanodes/additionals)'
   end

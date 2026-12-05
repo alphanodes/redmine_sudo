@@ -30,7 +30,7 @@ If a user has to have admin permisson, he has not this permission after login. H
 * Redmine version >= 7.0
 * Ruby version >= 3.3
 * Database: MySQL >= 8.4, MariaDB >= 11.8 or PostgreSQL >= 16
-* Redmine Plugin: [additionals](https://github.com/alphanodes/additionals)
+* Redmine Plugin: [additionals](https://github.com/alphanodes/additionals) >= 4.8.0
 * **Redmine sudo_mode has to be turned on in config/configuration.yml**
 
 ## Installation
@@ -42,8 +42,8 @@ Note2: Make sure you created a backup of your database before install!
 Install ``redmine_sudo`` plugin for `Redmine`
 
     cd $REDMINE_ROOT
-    git clone git://github.com/alphanodes/redmine_sudo.git plugins/redmine_sudo
-    git clone git://github.com/alphanodes/additionals.git plugins/additionals
+    git clone https://github.com/alphanodes/redmine_sudo.git plugins/redmine_sudo
+    git clone https://github.com/alphanodes/additionals.git plugins/additionals
     bundle config set --local without 'development test'
     bundle install
     bundle exec rake redmine:plugins:migrate RAILS_ENV=production
